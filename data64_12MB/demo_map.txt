@@ -1,4 +1,4 @@
-# last number is ignored by code but used for sorting
+# last number is ignored by code but used for sorting 2026/11/28
 # :6,$!sort -k8 (or -k7 to edit and then -k8)
 # col6: 1: dance / 2:drg / 4:tshirt
 #           demo #
