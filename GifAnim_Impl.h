@@ -1,5 +1,8 @@
 // when including in other code, allow disabling all those inits
 // to avoid double inits.
+#ifndef HAS_NM_DIE
+#define nm_die(msg) die(msg)
+#endif
 #ifndef GIFANIM_INCLUDE
 #include "animatedgif_config.h"
 #endif
@@ -215,14 +218,14 @@ void sav_setup() {
         // 37248 KB are saved by using limiting to 2 file instead of 10
         #ifdef GIFANIM_INCLUDE
 	    // 1 file for reading files, and one file for the web server
-	    if (!FFat.begin(0, "", 2)) die("Fat FS mount failed. Not enough RAM?");
+	    if (!FFat.begin(0, "", 2)) nm_die("Fat FS mount failed. Not enough RAM?");
         #else
         // You might need 2 or 3.
-	    if (!FFat.begin(0, "", 2)) die("Fat FS mount failed. Not enough RAM?");
+	    if (!FFat.begin(0, "", 2)) nm_die("Fat FS mount failed. Not enough RAM?");
         #endif
 	Serial.println("FatFS Directory listing:");
     #else
-        if (!FSO.begin()) die("FS mount failed");
+        if (!FSO.begin()) nm_die("FS mount failed");
 	Serial.println("Directory listing:");
     #endif
 
@@ -240,8 +243,8 @@ void sav_setup() {
             Serial.printf("Total space: %10u\n", FFat.totalBytes());
             Serial.printf("Free space:  %10u\n", FFat.freeBytes());
             dir = FFat.open(GIF_DIRECTORY);
-            if (!dir) die("Can't open  " GIF_DIRECTORY);
-            if (!dir.isDirectory()) die( GIF_DIRECTORY ": not a directory");
+            if (!dir) nm_die("Can't open  " GIF_DIRECTORY);
+            if (!dir.isDirectory()) nm_die( GIF_DIRECTORY ": not a directory");
 	    while (File file = dir.openNextFile()) {
 		Serial.print("FS File: ");
 		Serial.print(file.name());
@@ -267,7 +270,7 @@ void sav_setup() {
 	#if ENABLE_SCROLLING == 1
 	    scrollingLayer.start("No SD card", -1);
 	#endif
-	die("No SD card");
+	nm_die("No SD card");
     }
 #endif
     Serial.print("GifAnim Viewer enabled, lzwMaxBits: ");
